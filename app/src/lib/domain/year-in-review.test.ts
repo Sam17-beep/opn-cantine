@@ -62,6 +62,20 @@ describe('computeYearInReview', () => {
     ]);
   });
 
+  it('groups one product sold under several ids by name, fans included', () => {
+    const result = review([
+      sale('card-a', '2026-06-01T16:00:00Z', [{ ...chips, quantity: 3 }]),
+      sale('card-a', '2026-06-02T16:00:00Z', [{ ...chips, productId: 'p-chips-2', barcode: '2', name: ' chips ', quantity: 2 }]),
+      sale('card-b', '2026-06-03T16:00:00Z', [{ ...chips, quantity: 4 }]),
+    ]);
+
+    expect(result.products.topByUnits).toEqual([{ name: 'Chips', qty: 9, revenue: 18 }]);
+    expect(result.products.distinctSold).toBe(1);
+    expect(result.champions.productFans).toEqual([
+      { product: 'Chips', champion: { employeeNumbers: ['111'], value: 5, tied: false } },
+    ]);
+  });
+
   it('lists every employee sharing the top value as ex aequo', () => {
     const result = review([
       sale('card-a', '2026-06-01T16:00:00Z', [{ ...chips, price: 0.1, quantity: 3 }]),

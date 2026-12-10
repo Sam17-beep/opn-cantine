@@ -351,7 +351,8 @@ ready to paste into the end-of-year slideshow.
 - **Stats:**
   - **Totals:** revenue, sales, items, coffees, tickets, revenue split, average
     basket.
-  - **Products:** top 5 by units and by revenue.
+  - **Products:** top 5 by units and by revenue, grouped by product name so a
+    product stored under several ids or barcodes counts once.
   - **Time:** busiest weekday, hour and month, and record days.
   - **People:** buyers, average and median spend, biggest basket.
   - **Events.**

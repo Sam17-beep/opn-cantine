@@ -260,6 +260,16 @@ function formatMinute(minuteOfDay: number): string {
   return `${pad(Math.floor(minuteOfDay / 60))}:${pad(minuteOfDay % 60)}`;
 }
 
+/**
+ * Products are grouped by name: the same product can sit under several product
+ * ids or barcodes (re-created, or lines recorded before `productId` existed),
+ * and would otherwise appear twice in the top 5 with split fans.
+ */
+function productKey(item: Pick<ReviewItem, 'name' | 'productId' | 'barcode'>): string {
+  const name = (item.name ?? '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('fr');
+  return name ? `name:${name}` : `id:${item.productId || item.barcode.trim()}`;
+}
+
 export function computeYearInReview(input: YearInReviewInput): YearInReview {
   const timeZone = input.timeZone ?? LEADERBOARD_TIME_ZONE;
   const { start, end } = yearWindow(input.year, timeZone);
@@ -337,9 +347,10 @@ export function computeYearInReview(input: YearInReviewInput): YearInReview {
           revenue: lineAmount(item),
         });
       } else if (category === 'product' && qty > 0) {
-        const key = item.productId || item.barcode.trim();
-        const stats = productStats.get(key) ?? { name: item.name, qty: 0, revenue: 0 };
-        stats.name = item.name || stats.name;
+        const key = productKey(item);
+        const displayName = (item.name ?? '').trim();
+        const stats = productStats.get(key) ?? { name: displayName, qty: 0, revenue: 0 };
+        stats.name = displayName || stats.name;
         stats.qty += qty;
         stats.revenue += lineAmount(item);
         productStats.set(key, stats);
