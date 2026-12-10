@@ -11,6 +11,7 @@ import { InventoryChart } from './components/InventoryChart';
 import { TransactionsByDayChart } from './components/TransactionsByDayChart';
 import { StatCard } from './components/StatCard';
 import { RankedListCard } from './components/RankedListCard';
+import { YearInReviewButton } from './components/YearInReviewButton';
 
 interface AnalyticsData {
   transactionsByDay: {
@@ -88,6 +89,7 @@ export default function DashboardPage() {
 
   return (
     <Flex direction="column" px={8} py={6} pb={8}>
+      <YearInReviewButton />
       {loading ? (
         <Flex justify="center" py={20}>
           <Text color="fg.muted" fontSize="lg">Chargement...</Text>
