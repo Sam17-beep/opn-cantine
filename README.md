@@ -339,6 +339,35 @@ products, tickets (`_event_`), coffee (`_cafe_`) or other, using
 - **Lists:** top 5 stocked products by units over the last 30 days, and ticket
   revenue per event (attributed the same way as `/api/announcement/stats`).
 
+### Year in review
+
+The "🎉 Rétro de l'année" button at the top of the dashboard calls
+`GET /api/analytics/year-in-review?year=YYYY` (admin-only; defaults to the
+current year, 400 outside 2000–current). It opens a preview with Markdown and
+JSON tabs that you can copy or download (`cantine-retro-YYYY.md` / `.json`),
+ready to paste into the end-of-year slideshow.
+
+- The year runs Jan 1 to Dec 31 in `America/Toronto`.
+- **Stats:**
+  - **Totals:** revenue, sales, items, coffees, tickets, revenue split, average
+    basket.
+  - **Products:** top 5 by units and by revenue.
+  - **Time:** busiest weekday, hour and month, and record days.
+  - **People:** buyers, average and median spend, biggest basket.
+  - **Events.**
+  - **Fun facts:** coffee litres at 0.25 L/cup, first and last sale, longest
+    streak, tab vs cash.
+  - **Restocks.**
+- **Champions are named by employee number**, unlike the anonymous leaderboard.
+  The categories are top spender, most visits, coffee, stocked products, and the
+  biggest fan of each top-5 product. Ties are all listed (ex aequo). Cash sales and
+  deleted cards count in totals but never as champions.
+- `dataSince` shows when the ledger starts. 2026 only begins in late May (see
+  "Spending leaderboard").
+
+Logic lives in `lib/domain/year-in-review.ts` (pure) and
+`year-in-review.markdown.ts`.
+
 ## Action log (on-device)
 
 The kiosk keeps a local, append-only trail of what happened on it: login, scan,
